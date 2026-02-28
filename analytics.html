@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - AI Task Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="analytics-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <h1 class="logo-text">TaskAI</h1>
+                <nav class="main-nav">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="tasks.html" class="nav-link">Tasks</a>
+                    <a href="analytics.html" class="nav-link active">Analytics</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <span class="user-greeting" id="userGreeting">Welcome, User</span>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Analytics Container -->
+    <div class="analytics-container">
+        <!-- Page Header -->
+        <section class="analytics-header">
+            <div>
+                <h2 class="page-title">Analytics & Insights</h2>
+                <p class="page-subtitle">Track your productivity and task completion metrics</p>
+            </div>
+        </section>
+
+        <!-- Key Metrics Grid -->
+        <section class="metrics-grid">
+            <!-- Total Tasks Card -->
+            <div class="metric-card metric-total">
+                <div class="metric-icon">📋</div>
+                <div class="metric-content">
+                    <div class="metric-value" id="analyticsTotal">0</div>
+                    <div class="metric-label">Total Tasks</div>
+                </div>
+            </div>
+
+            <!-- Completed Tasks Card -->
+            <div class="metric-card metric-completed">
+                <div class="metric-icon">✅</div>
+                <div class="metric-content">
+                    <div class="metric-value" id="analyticsCompleted">0</div>
+                    <div class="metric-label">Completed Tasks</div>
+                </div>
+            </div>
+
+            <!-- Pending Tasks Card -->
+            <div class="metric-card metric-pending">
+                <div class="metric-icon">⏳</div>
+                <div class="metric-content">
+                    <div class="metric-value" id="analyticsPending">0</div>
+                    <div class="metric-label">Pending Tasks</div>
+                </div>
+            </div>
+
+            <!-- Completion Rate Card -->
+            <div class="metric-card metric-rate">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-content">
+                    <div class="metric-value" id="analyticsRate">0%</div>
+                    <div class="metric-label">Completion Rate</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Visualization Section -->
+        <section class="progress-section">
+            <div class="progress-card">
+                <h3 class="card-title">Overall Progress</h3>
+                <div class="progress-visualization">
+                    <!-- Completion Progress -->
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Completed</span>
+                            <span class="progress-percentage" id="completedPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill progress-completed" id="completedBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-count" id="completedCount">0 tasks</div>
+                    </div>
+
+                    <!-- In Progress -->
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">In Progress</span>
+                            <span class="progress-percentage" id="inProgressPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill progress-in-progress" id="inProgressBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-count" id="inProgressCount">0 tasks</div>
+                    </div>
+
+                    <!-- Not Started -->
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Not Started</span>
+                            <span class="progress-percentage" id="notStartedPercentage">0%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill progress-not-started" id="notStartedBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-count" id="notStartedCount">0 tasks</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Priority Distribution Section -->
+        <section class="distribution-section">
+            <div class="distribution-card">
+                <h3 class="card-title">Priority Distribution</h3>
+                <div class="distribution-visualization">
+                    <!-- High Priority -->
+                    <div class="distribution-item">
+                        <div class="distribution-header">
+                            <span class="distribution-label">
+                                <span class="priority-dot priority-high-dot"></span>
+                                High Priority
+                            </span>
+                            <span class="distribution-count" id="highPriorityAnalytics">0</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill priority-high" id="highPriorityAnalyticsBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medium Priority -->
+                    <div class="distribution-item">
+                        <div class="distribution-header">
+                            <span class="distribution-label">
+                                <span class="priority-dot priority-medium-dot"></span>
+                                Medium Priority
+                            </span>
+                            <span class="distribution-count" id="mediumPriorityAnalytics">0</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill priority-medium" id="mediumPriorityAnalyticsBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Low Priority -->
+                    <div class="distribution-item">
+                        <div class="distribution-header">
+                            <span class="distribution-label">
+                                <span class="priority-dot priority-low-dot"></span>
+                                Low Priority
+                            </span>
+                            <span class="distribution-count" id="lowPriorityAnalytics">0</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill priority-low" id="lowPriorityAnalyticsBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Insights -->
+        <section class="insights-section">
+            <div class="insights-grid">
+                <!-- Today's Activity -->
+                <div class="insight-card">
+                    <div class="insight-icon">📅</div>
+                    <div class="insight-content">
+                        <div class="insight-value" id="todayActivity">0</div>
+                        <div class="insight-label">Completed Today</div>
+                    </div>
+                </div>
+
+                <!-- This Week -->
+                <div class="insight-card">
+                    <div class="insight-icon">📆</div>
+                    <div class="insight-content">
+                        <div class="insight-value" id="weekActivity">0</div>
+                        <div class="insight-label">Completed This Week</div>
+                    </div>
+                </div>
+
+                <!-- Average Time -->
+                <div class="insight-card">
+                    <div class="insight-icon">⏱️</div>
+                    <div class="insight-content">
+                        <div class="insight-value" id="avgTime">-</div>
+                        <div class="insight-label">Avg. Completion Time</div>
+                    </div>
+                </div>
+
+                <!-- Overdue Tasks -->
+                <div class="insight-card insight-warning">
+                    <div class="insight-icon">⚠️</div>
+                    <div class="insight-content">
+                        <div class="insight-value" id="overdueTasks">0</div>
+                        <div class="insight-label">Overdue Tasks</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Task - AI Task Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="task-form-page">
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <h1 class="logo-text">TaskAI</h1>
+                <nav class="main-nav">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="tasks.html" class="nav-link active">Tasks</a>
+                    <a href="analytics.html" class="nav-link">Analytics</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <span class="user-greeting" id="userGreeting">Welcome, User</span>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Task Form Container -->
+    <div class="form-page-container">
+        <div class="form-wrapper">
+            <!-- Form Header -->
+            <div class="form-header">
+                <h2 id="formTitle">Create New Task</h2>
+                <p class="form-description">Fill in the details below to create a new task</p>
+            </div>
+
+            <!-- Task Creation Form -->
+            <form id="taskForm" class="task-form" novalidate>
+                
+                <!-- Task Title Field -->
+                <div class="form-group">
+                    <label for="taskTitle" class="form-label">
+                        Task Title <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        name="title" 
+                        class="form-input"
+                        placeholder="Enter task title (minimum 3 characters)"
+                        required 
+                        minlength="3" 
+                        maxlength="255"
+                    >
+                    <span class="field-error" id="titleError"></span>
+                    <span class="field-hint">Provide a clear, descriptive title for your task</span>
+                </div>
+
+                <!-- Task Description Field -->
+                <div class="form-group">
+                    <label for="taskDescription" class="form-label">
+                        Description
+                    </label>
+                    <textarea 
+                        id="taskDescription" 
+                        name="description" 
+                        class="form-input form-textarea"
+                        rows="4" 
+                        maxlength="2000"
+                        placeholder="Add more details about this task (optional)"
+                    ></textarea>
+                    <span class="field-hint">
+                        <span id="descriptionCount">0</span>/2000 characters
+                    </span>
+                </div>
+
+                <!-- Deadline Field -->
+                <div class="form-group">
+                    <label for="taskDeadline" class="form-label">
+                        Deadline
+                    </label>
+                    <input 
+                        type="date" 
+                        id="taskDeadline" 
+                        name="deadline" 
+                        class="form-input"
+                    >
+                    <span class="field-error" id="deadlineError"></span>
+                    <span class="field-hint">Select a due date for this task (optional)</span>
+                </div>
+
+                <!-- Priority Field -->
+                <div class="form-group">
+                    <label for="taskPriority" class="form-label">
+                        Priority <span class="required">*</span>
+                    </label>
+                    <div class="priority-selector">
+                        <label class="priority-option">
+                            <input 
+                                type="radio" 
+                                name="priority" 
+                                value="high" 
+                                id="priorityHigh"
+                            >
+                            <span class="priority-card priority-high-card">
+                                <span class="priority-icon">🔴</span>
+                                <span class="priority-text">High</span>
+                            </span>
+                        </label>
+                        
+                        <label class="priority-option">
+                            <input 
+                                type="radio" 
+                                name="priority" 
+                                value="medium" 
+                                id="priorityMedium"
+                                checked
+                            >
+                            <span class="priority-card priority-medium-card">
+                                <span class="priority-icon">🟡</span>
+                                <span class="priority-text">Medium</span>
+                            </span>
+                        </label>
+                        
+                        <label class="priority-option">
+                            <input 
+                                type="radio" 
+                                name="priority" 
+                                value="low" 
+                                id="priorityLow"
+                            >
+                            <span class="priority-card priority-low-card">
+                                <span class="priority-icon">🟢</span>
+                                <span class="priority-text">Low</span>
+                            </span>
+                        </label>
+                    </div>
+                    <span class="field-hint">Select the priority level for this task</span>
+                </div>
+
+                <!-- Category Field -->
+                <div class="form-group">
+                    <label for="taskCategory" class="form-label">
+                        Category
+                    </label>
+                    <select id="taskCategory" name="category" class="form-input">
+                        <option value="">Select a category (optional)</option>
+                        <option value="work">💼 Work</option>
+                        <option value="personal">👤 Personal</option>
+                        <option value="shopping">🛒 Shopping</option>
+                        <option value="health">🏥 Health</option>
+                        <option value="finance">💰 Finance</option>
+                        <option value="education">📚 Education</option>
+                        <option value="home">🏠 Home</option>
+                        <option value="other">📌 Other</option>
+                    </select>
+                    <span class="field-hint">Organize your task by category</span>
+                </div>
+
+                <!-- Status Field (Hidden for new tasks, shown for editing) -->
+                <div class="form-group" id="statusGroup" style="display: none;">
+                    <label for="taskStatus" class="form-label">
+                        Status
+                    </label>
+                    <select id="taskStatus" name="status" class="form-input">
+                        <option value="not_started">Not Started</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-icon">✓</span> Create Task
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-large" id="cancelBtn">
+                        <span class="btn-icon">✕</span> Cancel
+                    </button>
+                </div>
+
+                <!-- Success/Error Messages -->
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
